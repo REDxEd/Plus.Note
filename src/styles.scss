@@ -1,1 +1,163 @@
-/* You can add global styles to this file, and also import other style files */
+@use "primeicons/primeicons.css";
+
+.navbar {
+    /* 1. Posicionamento e Tamanho */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1000;
+    /* Garante que fique acima das notas */
+
+    /* 2. Estilo Visual */
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Estilizando o campo de texto */
+.navbar input {
+    width: 50%;
+    /* Largura ajustável */
+    max-width: 500px;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    border-radius: 25px;
+    /* Cantos arredondados */
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.navbar input:focus {
+    border-color: #af96f6;
+    /* Cor de destaque (do seu post-it roxo) */
+}
+
+/* Estilizando o botão de criar */
+.navbar button {
+    background-color: #af96f6;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    /* Botão circular */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.navbar button:hover {
+    background-color: #9374f3;
+    transform: scale(1.1);
+}
+
+.navbar button i {
+    font-size: 20px;
+}
+
+/* Ajuste para o conteúdo não ficar escondido atrás da navbar */
+body {
+    padding-top: 90px;
+}
+
+.card {
+    position: relative;
+    /* 1. Formato Limpo */
+    width: 250px;
+    min-height: 250px;
+    padding: 25px;
+    /* Um pouco mais de respiro */
+
+    /* 2. Cantos Arredondados Uniformes (fundamental para esse look) */
+    border-radius: 15px;
+    /* Valor fixo e igual para todos os cantos */
+
+    /* 3. Sombra Suave (para dar profundidade sem ser agressiva) */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Sombra mais difusa */
+
+    /* 4. Fonte e Texto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fonte sans-serif limpa */
+    color: #333;
+
+    /* 5. Layout Interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Empurra a data para o final */
+    margin: 15px;
+    box-sizing: border-box;
+    /* Garante que o padding não aumente o tamanho total */
+
+    /* Removemos a rotação e o border-radius irregular */
+}
+
+/* Estilos para o conteúdo dentro da nota */
+.card p.texto {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.card span {
+    margin: 0;
+    font-size: 10px;
+    color: #666;
+    /* Data um pouco mais clara */
+    margin-top: auto;
+    /* Garante que fique no rodapé da nota */
+}
+
+/* Estilização do Botão de Lixo */
+.btn-delete {
+    position: absolute;
+    bottom: 15px;
+    /* Distância do fundo */
+    right: 15px;
+    /* Distância da direita */
+
+    /* Estilo sólido inspirado na sua navbar */
+    background-color: #af96f6;
+    /* O roxo da sua paleta */
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    /* Levemente arredondado, mas sólido */
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0.8;
+    /* Leve transparência para não brigar com o texto */
+}
+
+.btn-delete:hover {
+    opacity: 1;
+    background-color: #9374f3;
+    /* Tom mais escuro no hover */
+    transform: scale(1.1);
+}
+
+.btn-delete i {
+    font-size: 16px;
+}
+
+/* Garantir que o texto não fique por baixo do botão */
+.card p {
+    margin-bottom: 40px;
+}
