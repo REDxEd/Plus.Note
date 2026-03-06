@@ -1,7 +1,7 @@
-import { inject, Injectable } from "@angular/core";
-import { Observable } from "rxjs";
-import { Note } from "../models/note.Interface";
 import { HttpClient } from "@angular/common/http";
+import { inject, Injectable } from "@angular/core";
+import { map, Observable } from "rxjs";
+import { Note } from "../models/note.Interface";
 
 @Injectable({
     providedIn: "root"
@@ -13,8 +13,16 @@ export class NoteService {
     private BASE_URL = "http://localhost:5254/plus/note";
 
     public GetAll(): Observable<Note[]> {
-        const result = this.httpClient.get<Note[]>(this.BASE_URL);
-        return result;
+        const cores = ['#f5d082', '#eb9a73', '#e4f3a1', '#af96f6', '#67d9fd'];
+
+        const result = this.httpClient.get<Note[]>(this.BASE_URL).pipe(
+            map(notes => notes.map(note => ({ // Mapeia cada nota para incluir uma cor aleatória
+                ...note, //Spread Operator para manter as propriedades originais da nota
+                color: cores[Math.floor(Math.random() * cores.length)]
+            })))
+        );
+
+        return result
     }
 
     public Delete(id: string): Observable<Note[]> {

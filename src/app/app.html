@@ -1,23 +1,21 @@
 <header>
-  <div>
-
-    <section>
-      <div class="navbar">
-        <input type="text" placeholder="O que você quer lembrar?">
-        <button><i class="pi pi-check"></i></button>
-
-      </div>
-
-      @for (note of notes(); track note.id) {
-      <div class="card">
-        <p>{{ note.descricao }}</p>
-        <span>{{ note.dataCriacao | date: 'dd/MMMM/yyyy'}}</span>
-        <button class="btn-delete" (click)="deleteNote(note.id)">
-          <i class="pi pi-trash"></i>
-        </button>
-      </div>
-      }
-    </section>
+  <div class="navbar">
+    <input type="text" placeholder="O que você quer lembrar?">
+    <button><i class="pi pi-check"></i></button>
   </div>
 </header>
+
+<section>
+  <div class="container">
+    @for (note of notes(); track note.id) {
+    <div class="card" style="background-color: {{ note.color }};">
+      <p>{{ note.descricao }}</p>
+      <span>{{ note.dataCriacao | date: 'dd/MMMM/yyyy'}}</span>
+      <button class="btn-delete" (click)="deleteNote(note.id)">
+        <i class="pi pi-trash"></i>
+      </button>
+    </div>
+    }
+  </div>
+</section>
 <router-outlet />
