@@ -24,7 +24,14 @@ export class NoteService {
         return result
     }
 
+    public Create(descricao: string): Observable<Note> {
+        const body = { descricao } //backend gerará Id e DataCriacao automaticamente
+        const result = this.httpClient.post<Note>(`${this.BASE_URL}/create`, body)
+        return result
+    }
+
     public Delete(id: string): Observable<void> {
-        return this.httpClient.delete<void>(`${this.BASE_URL}/delete/${id}`);
+        const result = this.httpClient.delete<void>(`${this.BASE_URL}/delete/${id}`);
+        return result
     }
 }

@@ -27,6 +27,24 @@ export class App {
     })
   }
 
+  public criarNota(input: HTMLInputElement) {
+    const descricao = input.value.trim(); //necessário tratar o input recebido.
+
+    if (descricao == "" || descricao == null || descricao == undefined) {
+      alert("A descrição da nota não pode ser vazia.");
+      return;
+    }
+
+    this.noteService.Create(descricao).subscribe({
+      // Aplica-se o mesmo comentário em deletarNota()
+      next: () => {
+        this.carregarNotas(); // força a checagem do banco de dados para atualizar a lista de notas após a exclusão
+        alert("Nova nota criada.")
+      },
+    }
+    )
+  }
+
   deletarNota(id: string) {
     if (confirm('Tem certeza que deseja excluir esta nota?')) {
       this.noteService.Delete(id).subscribe({
