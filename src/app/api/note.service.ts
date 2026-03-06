@@ -21,12 +21,10 @@ export class NoteService {
                 color: cores[Math.floor(Math.random() * cores.length)]
             })))
         );
-
         return result
     }
 
-    public Delete(id: string): Observable<Note[]> {
-        const result = this.httpClient.delete<void>(`${this.BASE_URL}/delete/${id}`);
-        return this.GetAll(); // Retorna a lista atualizada após a exclusão
+    public Delete(id: string): Observable<void> {
+        return this.httpClient.delete<void>(`${this.BASE_URL}/delete/${id}`);
     }
 }

@@ -11,7 +11,7 @@
     <div class="card" style="background-color: {{ note.color }};">
       <p>{{ note.descricao }}</p>
       <span>{{ note.dataCriacao | date: 'dd/MMMM/yyyy'}}</span>
-      <button class="btn-delete" (click)="deleteNote(note.id)">
+      <button class="btn-delete" (click)="deletarNota(note.id)">
         <i class="pi pi-trash"></i>
       </button>
     </div>

@@ -1,9 +1,8 @@
+import { DatePipe } from '@angular/common'; // Importação do DatePipe para formatar datas no template
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop'; // Importação para converter Observable em Signal
 import { NoteService } from './api/note.service';
 import { Note } from './models/note.Interface';
-import { DatePipe } from '@angular/common'; // Importação do DatePipe para formatar datas no template
 
 @Component({
   selector: 'app-root',
@@ -16,18 +15,25 @@ export class App {
   protected readonly title = signal('Plus.note-Frontend');
 
   private noteService = inject(NoteService);
+  public notes = signal<Note[]>([]);
 
-  // 1. Transformamos o Observable diretamente em um Signal.
-  // O 'initialValue' garante que o signal comece como um array vazio, 
-  // evitando que o @for quebre enquanto a API carrega.
-  public notes = toSignal(this.noteService.GetAll(), { initialValue: [] as Note[] });
-  // 2. O ngOnInit e o constructor tornam-se desnecessários, pois o toSignal já lida com a assinatura e atualização dos dados automaticamente.
+  ngOnInit(): void {  //retornamos ao uso do ngOnInit para poder atualizar a lista de notas após a exclusão
+    this.carregarNotas();
+  }
 
-  deleteNote(id: string) {
+  public carregarNotas() {
+    this.noteService.GetAll().subscribe(result => {
+      this.notes.set(result) //metodo set pode ser usado no Signal
+    })
+  }
+
+  deletarNota(id: string) {
     if (confirm('Tem certeza que deseja excluir esta nota?')) {
-      this.noteService.Delete(id).subscribe(() => {
-
-        alert('Nota excluída!');
+      this.noteService.Delete(id).subscribe({
+        //A ideia de atualizar a view sem requisitar o Banco foi abandonada uma vez que gostaria de ter certeza que o dado foi excluido. No futuro implementar essa lógica será mais simples uma vez que this.notes foi declarado como writable signal e podemos usar o metodo .update()
+        next: () => {
+          this.carregarNotas(); // força a checagem do banco de dados para atualizar a lista de notas após a exclusão
+        }
       });
     }
   }
