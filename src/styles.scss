@@ -236,3 +236,21 @@ body {
 .card p {
     margin-bottom: 40px;
 }
+
+/* Remove qualquer contorno, borda ou sombra ao focar no texto editável */
+.texto:focus,
+.texto:active,
+[contenteditable="true"]:focus {
+    outline: 0 !important;
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove o flash azul em celulares */
+}
+
+/* Garante que o parágrafo não tenha bordas naturais */
+.texto {
+    border: 0 !important;
+    outline: none !important;
+}
