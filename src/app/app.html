@@ -10,9 +10,12 @@
 <section>
   <div class="container">
     @for (note of notes(); track note.id) {
-    <div class="card" style="background-color: {{ note.color }}">
-      <p>{{ note.descricao }}</p>
+    <div class="card" [style.background-color]=" note.color" (click)="focusNote(noteText)">
+      <p #noteText class="text" [contentEditable]="true" (blur)="saveEdit(note.id, noteText.innerText, note.descricao)"
+        (keydown.enter)="$event.preventDefault(); noteText.blur()" (click)="$event.stopPropagation()">{{ note.descricao
+        }}</p>
       <span>{{ note.dataCriacao | date: 'dd/MMMM/yyyy'}}</span>
+
       <button class=" btn-delete" (click)="deletarNota(note.id)">
         <i class="pi pi-trash"></i>
       </button>

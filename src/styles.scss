@@ -111,6 +111,23 @@ body {
     /* Removemos a rotação e o border-radius irregular */
 }
 
+.card {
+    cursor: pointer;
+    /* Indica que o card é clicável */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:active {
+    transform: scale(0.98);
+    /* Efeito de "apertar" o card */
+}
+
+/* Quando o texto estiver em foco, podemos destacar o card todo */
+.card:has(.texto:focus) {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+}
+
 /* Estilos para o conteúdo dentro da nota */
 .card p.texto {
     margin: 0;
@@ -127,6 +144,49 @@ body {
     /* Garante que fique no rodapé da nota */
 }
 
+/* Botão de Editar */
+.btn-edit {
+    position: absolute;
+    bottom: 15px;
+    right: 60px;
+    /* Posicionado à esquerda do botão de trash (15px + 35px + 10px de margem) */
+
+    background-color: #050c0e60;
+    /* Azul para diferenciar do roxo de excluir */
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    /* A MÁGICA ACONTECE AQUI */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    /* Começa um pouco abaixo para dar efeito de subida */
+}
+
+.btn-edit:hover {
+    opacity: 1;
+    background-color: #9374f3;
+    /* Tom mais escuro no hover */
+    transform: scale(1.1);
+}
+
+/* Quando passar o mouse no CARD, mostre os botões */
+.card:hover .btn-edit,
+.card:hover .btn-delete {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
 /* Estilização do Botão de Lixo */
 .btn-delete {
     position: absolute;
@@ -136,7 +196,7 @@ body {
     /* Distância da direita */
 
     /* Estilo sólido inspirado na sua navbar */
-    background-color: #af96f6;
+    background-color: #050c0e60;
     /* O roxo da sua paleta */
     color: white;
     border: none;
@@ -156,13 +216,20 @@ body {
 
 .btn-delete:hover {
     opacity: 1;
-    background-color: #9374f3;
+    background-color: #f37474;
     /* Tom mais escuro no hover */
     transform: scale(1.1);
 }
 
 .btn-delete i {
     font-size: 16px;
+}
+
+/* Ajuste no botão de delete para ser discreto */
+.btn-delete {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
 }
 
 /* Garantir que o texto não fique por baixo do botão */

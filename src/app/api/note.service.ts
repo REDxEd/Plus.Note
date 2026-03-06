@@ -30,6 +30,12 @@ export class NoteService {
         return result
     }
 
+    public Update(id: string, descricao: string): Observable<Note> {
+        const body = { id, descricao }
+        const result = this.httpClient.put<Note>(`${this.BASE_URL}/update`, body)
+        return result
+    }
+
     public Delete(id: string): Observable<void> {
         const result = this.httpClient.delete<void>(`${this.BASE_URL}/delete/${id}`);
         return result
