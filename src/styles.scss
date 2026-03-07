@@ -87,7 +87,7 @@ body {
     /* Um pouco mais de respiro */
 
     /* 2. Cantos Arredondados Uniformes (fundamental para esse look) */
-    border-radius: 15px;
+    border-radius: 18px;
     /* Valor fixo e igual para todos os cantos */
 
     /* 3. Sombra Suave (para dar profundidade sem ser agressiva) */
@@ -108,13 +108,17 @@ body {
     box-sizing: border-box;
     /* Garante que o padding não aumente o tamanho total */
 
-    /* Removemos a rotação e o border-radius irregular */
-}
-
-.card {
     cursor: pointer;
     /* Indica que o card é clicável */
     transition: transform 0.2s, box-shadow 0.2s;
+    /* Animação de Entrada */
+    animation: fadeSlideIn 1.5s ease-out;
+}
+
+// destaca o card durante as interações
+.card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .card:active {
@@ -144,47 +148,12 @@ body {
     /* Garante que fique no rodapé da nota */
 }
 
-/* Botão de Editar */
-.btn-edit {
-    position: absolute;
-    bottom: 15px;
-    right: 60px;
-    /* Posicionado à esquerda do botão de trash (15px + 35px + 10px de margem) */
-
-    background-color: #050c0e60;
-    /* Azul para diferenciar do roxo de excluir */
-    color: white;
-    border: none;
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-
-    /* A MÁGICA ACONTECE AQUI */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(5px);
-    /* Começa um pouco abaixo para dar efeito de subida */
-}
-
-.btn-edit:hover {
-    opacity: 1;
-    background-color: #9374f3;
-    /* Tom mais escuro no hover */
-    transform: scale(1.1);
-}
-
-/* Quando passar o mouse no CARD, mostre os botões */
-.card:hover .btn-edit,
+/* Quando passar o mouse no CARD, mostre o botão de delete */
 .card:hover .btn-delete {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    transition: opacity 1.5s ease
 }
 
 /* Estilização do Botão de Lixo */
@@ -253,4 +222,17 @@ body {
 .texto {
     border: 0 !important;
     outline: none !important;
+}
+
+/* transição suave para o card */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }

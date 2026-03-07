@@ -11,15 +11,19 @@ export class NoteService {
 
     private httpClient = inject(HttpClient);
     private BASE_URL = "http://localhost:5254/plus/note";
+    private cores = ['#f5d082', '#eb9a73', '#e4f3a1', '#af96f6', '#67d9fd'];
+
+    public atribuirCor(note: Note): Note {
+        // A lógica de atribuir cor sai do GetAll para poder ser reutilizada como função idependente.
+        return {
+            ...note,
+            color: this.cores[Math.floor(Math.random() * this.cores.length)]
+        };
+    }
 
     public GetAll(): Observable<Note[]> {
-        const cores = ['#f5d082', '#eb9a73', '#e4f3a1', '#af96f6', '#67d9fd'];
-
         const result = this.httpClient.get<Note[]>(this.BASE_URL).pipe(
-            map(notes => notes.map(note => ({ // Mapeia cada nota para incluir uma cor aleatória
-                ...note, //Spread Operator para manter as propriedades originais da nota
-                color: cores[Math.floor(Math.random() * cores.length)]
-            })))
+            map(notes => notes.map(note => this.atribuirCor(note)))
         );
         return result
     }

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common'; // Importação do DatePipe para formatar datas no template
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NoteService } from './api/note.service';
 import { Note } from './models/note.Interface';
@@ -11,17 +11,14 @@ import { Note } from './models/note.Interface';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
+
+export class App implements OnInit {
   protected readonly title = signal('Plus.note-Frontend');
 
   private noteService = inject(NoteService);
   public notes = signal<Note[]>([]);
 
-  ngOnInit(): void {  //retornamos ao uso do ngOnInit para poder atualizar a lista de notas após a exclusão
-    this.carregarNotas();
-  }
-
-  public carregarNotas() {
+  ngOnInit(): void {
     this.noteService.GetAll().subscribe(result => {
       this.notes.set(result) //metodo set pode ser usado no Signal
     })
@@ -29,41 +26,36 @@ export class App {
 
   public criarNota(input: HTMLInputElement) {
     const descricao = input.value.trim(); //necessário tratar o input recebido.
-
-    if (descricao == "" || descricao == null || descricao == undefined) {
-      alert("A descrição da nota não pode ser vazia.");
-      return;
+    input.blur();
+    if (!descricao) {
+      return alert("A descrição da nota não pode ser vazia.");
     }
 
     this.noteService.Create(descricao).subscribe({
-      // Aplica-se o mesmo comentário em deletarNota()
-      next: () => {
-        this.carregarNotas(); // força a checagem do banco de dados para atualizar a lista de notas após a exclusão
-        alert("Nova nota criada.")
+      next: (novaNota) => {
+        //usar signal para atualizar a lista de notas sem precisar recarregar a pagina.
+        const notaColorida = this.noteService.atribuirCor(novaNota); // Atribui uma cor à nova nota usando o método do serviço
+        this.notes.update(lista => [...lista, notaColorida]);
+        input.value = ''; // Limpa o campo de input após criar a nota
       },
     })
   }
 
-  public atualizarNota(id: string, descricao: string) {
-    const body = { id, descricao }
-    if (confirm("Confirma tualizar nota?")) {
-      this.noteService.Update(id, descricao).subscribe({
-        next: () => {
-          this.carregarNotas()
-        }
-      })
+  public atualizarNota(note: Note, novaDescricao: string) {
+    const descricaoLimpa = novaDescricao.trim();
+    if (descricaoLimpa !== note.descricao) {
+      this.noteService.Update(note.id, descricaoLimpa).subscribe();
     }
   }
 
   public deletarNota(id: string) {
-    if (confirm('Tem certeza que deseja excluir esta nota?')) {
-      this.noteService.Delete(id).subscribe({
-        //A ideia de atualizar a view sem requisitar o Banco foi abandonada uma vez que gostaria de ter certeza que o dado foi excluido. No futuro implementar essa lógica será mais simples uma vez que this.notes foi declarado como writable signal e podemos usar o metodo .update()
-        next: () => {
-          this.carregarNotas(); // força a checagem do banco de dados para atualizar a lista de notas após a exclusão
-        }
-      });
-    }
+    this.noteService.Delete(id).subscribe({
+      next: () => {
+        this.notes.update(listaAtual =>
+          listaAtual.filter(nota => nota.id !== id)
+        );
+      }
+    });
   }
 
   focusNote(element: HTMLElement) {
@@ -76,12 +68,5 @@ export class App {
     range.collapse(false); // false significa "colapsar para o fim"
     selection?.removeAllRanges();
     selection?.addRange(range);
-  }
-
-  saveEdit(id: string, novaDescricao: string, antigaDescricao: string) {
-    const descricaoLimpa = novaDescricao.trim();
-    if (descricaoLimpa !== antigaDescricao) {
-      this.atualizarNota(id, descricaoLimpa);
-    }
   }
 }
