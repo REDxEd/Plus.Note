@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/Plus.Note.Application.props" />
+</Project>

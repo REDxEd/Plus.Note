@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/redxed/Documentos/programacao/c-sharp/Plus.Note/Plus.Note-Backend/Plus.Note.Domain/Plus.Note.Domain.csproj": {}
+  },
+  "projects": {
+    "/home/redxed/Documentos/programacao/c-sharp/Plus.Note/Plus.Note-Backend/Plus.Note.Domain/Plus.Note.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/redxed/Documentos/programacao/c-sharp/Plus.Note/Plus.Note-Backend/Plus.Note.Domain/Plus.Note.Domain.csproj",
+        "projectName": "Plus.Note.Domain",
+        "projectPath": "/home/redxed/Documentos/programacao/c-sharp/Plus.Note/Plus.Note-Backend/Plus.Note.Domain/Plus.Note.Domain.csproj",
+        "packagesPath": "/home/redxed/.nuget/packages/",
+        "outputPath": "/home/redxed/Documentos/programacao/c-sharp/Plus.Note/Plus.Note-Backend/Plus.Note.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/redxed/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.103/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
