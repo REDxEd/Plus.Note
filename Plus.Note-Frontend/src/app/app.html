@@ -1,0 +1,30 @@
+<html lang="pt-BR">
+<header>
+  <div class="navbar">
+    <!-- Declarar uma variavel de referência #descricao para uma abordagem mais direta -->
+    <input #descricao type="text" placeholder="O que você quer lembrar?" (keyup.enter)="criarNota(descricao);">
+    <button><i class="pi pi-check" (click)="criarNota(descricao); descricao.value = ''"></i></button>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    @for (note of notes(); track note.id) {
+    <div class="card" [style.background-color]=" note.color" (click)="focusNote(noteText); descricao.value = ''">
+
+      <p #noteText class="text" [contentEditable]="true" (blur)="atualizarNota(note, noteText.innerText)"
+        (keydown.enter)="$event.preventDefault(); noteText.blur()" (click)="$event.stopPropagation()">{{ note.descricao
+        }}</p>
+
+      <span>{{ note.dataCriacao | date: 'dd/MMMM/yyyy'}}</span>
+
+      <button class=" btn-delete" (click)="deletarNota(note.id);descricao.value = ''">
+        <i class="pi pi-trash"></i>
+      </button>
+    </div>
+    }
+  </div>
+</section>
+
+</html>
+<router-outlet />
