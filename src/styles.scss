@@ -1,0 +1,234 @@
+@use "primeicons/primeicons.css";
+
+.navbar {
+    /* 1. Posicionamento e Tamanho */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1000;
+    /* Garante que fique acima das notas */
+
+    /* 2. Estilo Visual */
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Estilizando o campo de texto */
+.navbar input {
+    width: 50%;
+    /* Largura ajustável */
+    max-width: 500px;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    border-radius: 25px;
+    /* Cantos arredondados */
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.navbar input:focus {
+    border-color: #af96f6;
+}
+
+/* Estilizando o botão de criar */
+.navbar button {
+    background-color: #af96f6;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    /* Botão circular */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.navbar button:hover {
+    background-color: #9374f3;
+    transform: scale(1.1);
+}
+
+.navbar button i {
+    font-size: 20px;
+}
+
+/* Ajuste para o conteúdo não ficar escondido atrás da navbar */
+body {
+    padding-top: 90px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    /* 1. Formato Limpo */
+    width: 250px;
+    min-height: 250px;
+    padding: 25px;
+    /* Um pouco mais de respiro */
+
+    /* 2. Cantos Arredondados */
+    border-radius: 18px;
+    /* Valor fixo e igual para todos os cantos */
+
+    /* 3. Sombra Suave (para dar profundidade sem ser agressiva) */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    /* 4. Fonte e Texto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fonte sans-serif limpa */
+    color: #333;
+
+    /* 5. Layout Interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Empurra a data para o final */
+    margin: 15px;
+    box-sizing: border-box;
+    /* Garante que o padding não aumente o tamanho total */
+
+    cursor: pointer;
+    /* Indica que o card é clicável */
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Animação de Entrada */
+    animation: fadeSlideIn 1.5s ease-out;
+}
+
+// destaca o card durante as interações
+.card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card:active {
+    transform: scale(0.98);
+    /* Efeito de "apertar" o card */
+}
+
+/* Quando o texto estiver em foco, podemos destacar o card todo */
+.card:has(.texto:focus) {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Estilos para o conteúdo dentro da nota */
+.card p.texto {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.card span {
+    margin: 0;
+    font-size: 10px;
+    color: #666;
+    /* Data um pouco mais clara */
+    margin-top: auto;
+    /* Garante que fique no rodapé da nota */
+}
+
+/* Quando passar o mouse no CARD, mostre o botão de delete */
+.card:hover .btn-delete {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 1.5s ease
+}
+
+/* Estilização do Botão de Lixo */
+.btn-delete {
+    position: absolute;
+    bottom: 15px;
+    /* Distância do fundo */
+    right: 15px;
+    /* Distância da direita */
+
+    background-color: #050c0e60;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    /* Levemente arredondado, mas sólido */
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0.8;
+    /* Leve transparência para não brigar com o texto */
+}
+
+.btn-delete:hover {
+    opacity: 1;
+    background-color: #f37474;
+    /* Tom mais escuro no hover */
+    transform: scale(1.1);
+}
+
+.btn-delete i {
+    font-size: 16px;
+}
+
+/* Ajuste no botão de delete para ser discreto */
+.btn-delete {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Garantir que o texto não fique por baixo do botão */
+.card p {
+    margin-bottom: 40px;
+}
+
+/* Remove qualquer contorno, borda ou sombra ao focar no texto editável */
+.texto:focus,
+.texto:active,
+[contenteditable="true"]:focus {
+    outline: 0 !important;
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove o flash azul em celulares */
+}
+
+/* Garante que o parágrafo não tenha bordas naturais */
+.texto {
+    border: 0 !important;
+    outline: none !important;
+}
+
+/* transição suave para o card */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
