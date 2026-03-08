@@ -1,9 +1,8 @@
 <html lang="pt-BR">
 <header>
   <div class="navbar">
-    <!-- Declarar uma variavel de referência #descricao é uma abordagem mais direta -->
+    <!-- Declarar uma variavel de referência #descricao para uma abordagem mais direta -->
     <input #descricao type="text" placeholder="O que você quer lembrar?" (keyup.enter)="criarNota(descricao);">
-
     <button><i class="pi pi-check" (click)="criarNota(descricao); descricao.value = ''"></i></button>
   </div>
 </header>

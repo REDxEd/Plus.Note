@@ -13,20 +13,23 @@ import { Note } from './models/note.Interface';
 })
 
 export class App implements OnInit {
-  protected readonly title = signal('Plus.note-Frontend');
 
   private noteService = inject(NoteService);
+
+  protected readonly title = signal('Plus.note-Frontend');
+  // Usando Signal para armazenar a lista de notas, permitindo reatividade na interface sem recarregar a página.
   public notes = signal<Note[]>([]);
 
   ngOnInit(): void {
     this.noteService.GetAll().subscribe(result => {
-      this.notes.set(result) //metodo set pode ser usado no Signal
+      this.notes.set(result)
     })
   }
 
   public criarNota(input: HTMLInputElement) {
     const descricao = input.value.trim(); //necessário tratar o input recebido.
     input.blur();
+
     if (!descricao) {
       return alert("A descrição da nota não pode ser vazia.");
     }

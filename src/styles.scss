@@ -37,7 +37,6 @@
 
 .navbar input:focus {
     border-color: #af96f6;
-    /* Cor de destaque (do seu post-it roxo) */
 }
 
 /* Estilizando o botão de criar */
@@ -86,13 +85,12 @@ body {
     padding: 25px;
     /* Um pouco mais de respiro */
 
-    /* 2. Cantos Arredondados Uniformes (fundamental para esse look) */
+    /* 2. Cantos Arredondados */
     border-radius: 18px;
     /* Valor fixo e igual para todos os cantos */
 
     /* 3. Sombra Suave (para dar profundidade sem ser agressiva) */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    /* Sombra mais difusa */
 
     /* 4. Fonte e Texto */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -164,9 +162,7 @@ body {
     right: 15px;
     /* Distância da direita */
 
-    /* Estilo sólido inspirado na sua navbar */
     background-color: #050c0e60;
-    /* O roxo da sua paleta */
     color: white;
     border: none;
     width: 35px;
